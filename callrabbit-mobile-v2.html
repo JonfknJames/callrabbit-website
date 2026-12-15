@@ -22,83 +22,18 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <link rel="preload" as="image" href="logo-woodcut.webp" fetchpriority="high"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <!-- Manrope + Material Symbols, self-hosted: no requests to Google's font servers -->
 <link href="fonts/fonts.css" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2/atropos.min.css"/>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/atropos@2/atropos.min.js" defer></script>
+<link rel="stylesheet" href="vendor/swiper@11.2.10/swiper-bundle.min.css"/>
+<link rel="stylesheet" href="vendor/atropos@2.0.2/atropos.min.css"/>
+<script src="vendor/swiper@11.2.10/swiper-bundle.min.js" defer></script>
+<script src="vendor/atropos@2.0.2/atropos.min.js" defer></script>
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    "three": "./vendor/three@0.164.1/build/three.module.js",
+    "three/addons/": "./vendor/three@0.164.1/examples/jsm/"
   }
-}
-</script>
-<script id="tailwind-config">
-tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "surface-tint": "#4edea3",
-        "inverse-on-surface": "#303035",
-        "on-tertiary": "#650911",
-        "surface-variant": "#35343a",
-        "error-container": "#93000a",
-        "surface-container-lowest": "#0e0e13",
-        "surface-container-highest": "#35343a",
-        "on-secondary-fixed": "#002113",
-        "surface-dim": "#131318",
-        "on-secondary": "#013824",
-        "on-tertiary-container": "#711419",
-        "on-background": "#e4e1e8",
-        "on-surface-variant": "#bbcabf",
-        "tertiary-container": "#fc7c78",
-        "on-primary": "#003824",
-        "primary-fixed-dim": "#4edea3",
-        "inverse-primary": "#006c49",
-        "surface-container": "#1f1f24",
-        "on-primary-fixed-variant": "#005236",
-        "surface": "#131318",
-        "on-secondary-container": "#91c4a8",
-        "error": "#ffb4ab",
-        "surface-container-low": "#1b1b20",
-        "secondary": "#9ed2b5",
-        "outline-variant": "#3c4a42",
-        "outline": "#86948a",
-        "on-tertiary-fixed-variant": "#842225",
-        "surface-bright": "#39393e",
-        "primary-fixed": "#6ffbbe",
-        "secondary-fixed": "#baeed1",
-        "on-error-container": "#ffdad6",
-        "on-tertiary-fixed": "#410005",
-        "on-surface": "#e4e1e8",
-        "tertiary-fixed": "#ffdad7",
-        "surface-container-high": "#2a292f",
-        "on-primary-container": "#00422b",
-        "primary-container": "#10b981",
-        "secondary-fixed-dim": "#9ed2b5",
-        "tertiary": "#ffb3af",
-        "on-error": "#690005",
-        "background": "#131318",
-        "inverse-surface": "#e4e1e8",
-        "on-primary-fixed": "#002113",
-        "primary": "#4edea3",
-        "on-secondary-fixed-variant": "#1e4f3a",
-        "tertiary-fixed-dim": "#ffb3af",
-        "secondary-container": "#21523c"
-      },
-      fontFamily: {
-        "headline": ["Manrope"],
-        "body": ["Manrope"],
-        "label": ["Manrope"]
-      },
-      borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
-    },
-  },
 }
 </script>
 <style>
@@ -596,6 +531,9 @@ a[href*="elevenlabs.io"][target="_blank"] {
 </style>
   <link rel="stylesheet" href="/no-context-menu.css">
   <script src="/no-context-menu.js" defer></script>
+<!-- Built CSS (Tailwind 3.4.17, settings in build/tailwind.config.js). Keep it last in <head>: its utilities
+     must win over the page's own <style> rules of equal specificity, as they did when Tailwind ran in the browser. -->
+<link href="css/site.css" rel="stylesheet"/>
 </head>
 <body class="bg-surface dot-grid">
 
@@ -1188,7 +1126,7 @@ a[href*="elevenlabs.io"][target="_blank"] {
   avatar-image-url="benson-face.webp"
   use-rtc="true"
 ></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" defer type="text/javascript"></script>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.28.1" defer type="text/javascript"></script>
 <script>
 // Restyle ElevenLabs widget: neumorphic pill + hide branding
 (function styleWidget() {
@@ -1416,7 +1354,7 @@ if (contactContainer) {
 
   var model = null;
   var dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/libs/draco/');
+  dracoLoader.setDecoderPath('./vendor/three@0.164.1/examples/jsm/libs/draco/');
   var loader2 = new GLTFLoader();
   loader2.setDRACOLoader(dracoLoader);
   loader2.load('rabbit-logo-mobile.glb', function(gltf) {
