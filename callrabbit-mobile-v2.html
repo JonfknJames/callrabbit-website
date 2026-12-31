@@ -1126,7 +1126,11 @@ a[href*="elevenlabs.io"][target="_blank"] {
   avatar-image-url="benson-face.webp"
   use-rtc="true"
 ></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.28.1" defer type="text/javascript"></script>
+<!-- Privacy (2026-12-18): the widget is served from the site (vendor/, the exact npm 0.28.1 file) so visitors make no
+     request to unpkg. Without a stored ID the widget names the visitor with a FingerprintJS device fingerprint, the same
+     on every site using it; seeding its own fallback, a random ID, first means it never fingerprints. -->
+<script>try{if(!localStorage.getItem('elevenlabs_convai_user_id'))localStorage.setItem('elevenlabs_convai_user_id',crypto.randomUUID());}catch(e){}</script>
+<script src="vendor/convai-widget-embed@0.28.1/index.js" defer type="text/javascript"></script>
 <script>
 // Restyle ElevenLabs widget: neumorphic pill + hide branding
 (function styleWidget() {
