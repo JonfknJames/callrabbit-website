@@ -1530,6 +1530,15 @@ function openBensonWidget() {
 </div>
 </div>
 </footer>
+<!-- The header logo is drawn by the 3D script below. If that script never finishes (the library did not
+     download, or WebGL is off), 'load' still fires, and the text logo takes its place. -->
+<script>
+window.addEventListener('load', function () {
+  if (window.__logo3dReady) return;
+  var fb = document.getElementById('nav-logo-fallback');
+  if (fb) { fb.style.color = '#BBCABF'; fb.style.opacity = '1'; }
+});
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -1803,6 +1812,7 @@ if (container) {
     camera.updateProjectionMatrix();
     renderer.setSize(w2, h2);
   }).observe(container);
+  window.__logo3dReady = true;
 }
 </script>
 
